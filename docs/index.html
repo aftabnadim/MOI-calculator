@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOI Calculator</title>
+<meta name="description" content="Bacterial multiplicity of infection (MOI) calculator">
+<meta name="theme-color" content="#1F4E79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="" class="logo">
+  <h1>MOI Calculator</h1>
+  <button id="installBtn" hidden>Install app</button>
+</header>
+<nav>
+  <button class="tab active" data-tab="setup">Infection setup</button>
+  <button class="tab" data-tab="verify">Verify MOI</button>
+  <button class="tab" data-tab="help">Formulas</button>
+</nav>
+<main>
+<section id="setup" class="panel active">
+  <div class="card"><h2>Host cells</h2>
+    <label>Cells per well <span><input data-k="cellsPerWell" value="1e5"><em>cells</em></span></label>
+    <label>Number of wells <span><input data-k="wells" value="6"><em>wells</em></span></label>
+    <label>Target MOI <span><input data-k="moi" value="10"><em>CFU / cell</em></span></label>
+  </div>
+  <div class="card"><h2>Bacterial stock</h2>
+    <div class="seg" id="concMode">
+      <button data-m="0">Known CFU/mL</button><button data-m="1">OD₆₀₀</button><button data-m="2">Plate count</button>
+    </div>
+    <div class="mode" data-m="0">
+      <label>Stock concentration <span><input data-k="conc" value="1e9"><em>CFU/mL</em></span></label>
+    </div>
+    <div class="mode" data-m="1">
+      <label>OD₆₀₀ of stock <span><input data-k="od" value="0.5"><em></em></span></label>
+      <label>CFU/mL per 1.0 OD₆₀₀ <span><input data-k="odFactor" value="8e8"><em>CFU/mL</em></span></label>
+      <p class="hint">The OD-to-CFU factor depends on strain, growth phase and spectrophotometer. Calibrate it by plating for your strain.</p>
+    </div>
+    <div class="mode" data-m="2">
+      <label>Colonies counted <span><input data-k="colonies" value="50"><em>CFU</em></span></label>
+      <label>Plated dilution 10⁻ⁿ, n = <span><input data-k="dilExp" value="7"><em></em></span></label>
+      <label>Volume plated <span><input data-k="platedVol" value="100"><em>µL</em></span></label>
+    </div>
+    <div class="row"><span>Stock concentration used</span><b id="stockUsed">—</b></div>
+  </div>
+  <div class="card"><h2>Infection medium</h2>
+    <label>Volume per well <span><input data-k="volPerWell" value="500"><em>µL</em></span></label>
+    <label>Extra volume (pipetting excess) <span><input data-k="excess" value="10"><em>%</em></span></label>
+  </div>
+  <div class="card result"><h2>Result</h2><div id="setupOut"></div></div>
+</section>
+
+<section id="verify" class="panel">
+  <div class="card"><h2>Back-plating of the inoculum</h2>
+    <label>Colonies counted <span><input data-k="vColonies" value="100"><em>CFU</em></span></label>
+    <label>Plated dilution 10⁻ⁿ, n = <span><input data-k="vDilExp" value="4"><em></em></span></label>
+    <label>Volume plated <span><input data-k="vPlated" value="100"><em>µL</em></span></label>
+  </div>
+  <div class="card"><h2>Infection</h2>
+    <label>Inoculum added per well <span><input data-k="vAdded" value="500"><em>µL</em></span></label>
+    <label>Cells per well <span><input data-k="vCells" value="1e5"><em>cells</em></span></label>
+    <label>Target MOI <span><input data-k="moi" value="10"><em></em></span></label>
+  </div>
+  <div class="card result"><h2>Actual MOI</h2><div id="verifyOut"></div></div>
+</section>
+
+<section id="help" class="panel">
+  <div class="card"><h2>Definitions</h2>
+    <p>MOI (multiplicity of infection) = bacteria added (CFU) ÷ host cells.</p>
+    <p>Bacteria per well = MOI × cells per well.</p>
+    <p>Master mix volume = volume per well × wells × (1 + excess/100).</p>
+    <p>Stock volume = bacteria needed in the mix ÷ stock concentration.</p>
+    <p>Plate count: CFU/mL = colonies ÷ volume plated (mL) × 10ⁿ for the 10⁻ⁿ dilution.</p>
+    <p>Actual MOI = (CFU/mL of inoculum × volume added) ÷ cells per well.</p>
+  </div>
+  <div class="card"><h2>Notes</h2>
+    <p>Count host cells on the day of infection, not from the seeding number, when cells have divided.</p>
+    <p>Always back-plate the inoculum to confirm the delivered MOI.</p>
+    <p>Numbers can be typed as 1e8, 2x10^8, 2×10^8; a single comma is read as a decimal comma.</p>
+  </div>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

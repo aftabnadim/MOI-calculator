@@ -1,0 +1,15 @@
+{
+  "name": "MOI Calculator",
+  "short_name": "MOI Calc",
+  "description": "Bacterial multiplicity of infection (MOI) calculator: infection setup and back-plating verification",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#1F4E79",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
