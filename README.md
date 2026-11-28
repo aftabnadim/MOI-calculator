@@ -9,7 +9,7 @@ A calculator for setting up bacterial infections of cultured cells at a chosen m
 | **macOS** 13 Ventura or later (Apple Silicon and Intel) | Download [`dist/MOI_Calculator.zip`](dist/MOI_Calculator.zip), unpack, move `MOI Calculator.app` to Applications |
 | **Windows** 10/11 | Open the [web app](https://aftabnadim.github.io/MOI-calculator/) in Edge or Chrome and click **Install app** (or the install icon in the address bar) |
 | **Android** | Open the [web app](https://aftabnadim.github.io/MOI-calculator/) in Chrome and tap **Install app** (or menu ⋮ → *Add to Home screen* → *Install*) |
-| iPhone / iPad | Open the web app in Safari, tap Share → *Add to Home Screen* |
+| **iPhone / iPad** | Open the [web app](https://aftabnadim.github.io/MOI-calculator/) in **Safari**, tap **Share** (square with arrow) → **Add to Home Screen** → **Add** |
 
 The installed web app opens in its own window with its own icon, keeps your inputs between sessions, and works offline after the first visit.
 
