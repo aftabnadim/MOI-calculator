@@ -1,0 +1,23 @@
+import Foundation
+func check(_ name: String, _ a: Double, _ b: Double) {
+    let ok = abs(a - b) <= 1e-9 * max(1, abs(b))
+    print(ok ? "PASS" : "FAIL", name, a, "expected", b)
+}
+check("parse 1e8", parseNum("1e8")!, 1e8)
+check("parse 2x10^8", parseNum("2x10^8")!, 2e8)
+check("parse 2.5×10^7", parseNum("2.5 × 10^7")!, 2.5e7)
+check("parse 10^6", parseNum("10^6")!, 1e6)
+check("parse 1,000,000", parseNum("1,000,000")!, 1e6)
+check("parse 0,5", parseNum("0,5")!, 0.5)
+check("parse 1.5e8", parseNum("1.5e8")!, 1.5e8)
+print("parse bad ->", parseNum("abc") as Any)
+var r = computeSetup(cellsPerWell: 1e5, wells: 6, moi: 10, stockConc: 1e9, volPerWellUL: 500, excessPct: 10)
+check("cfu/well", r.cfuPerWell, 1e6); check("total vol", r.totalVolUL, 3300)
+check("stock uL", r.stockUL, 6.6); check("medium uL", r.mediumUL, 3293.4); check("final conc", r.finalConc, 2e6)
+r = computeSetup(cellsPerWell: 1e5, wells: 6, moi: 1, stockConc: 1e9, volPerWellUL: 500, excessPct: 10)
+print("MOI1: dilution exp", r.dilutionExp as Any, "diluted uL", r.dilutedUL, "medium", r.dilutedMediumUL)
+r = computeSetup(cellsPerWell: 1e5, wells: 6, moi: 100, stockConc: 1e6, volPerWellUL: 500, excessPct: 10)
+print("tooDilute", r.tooDilute, "fold", r.foldConcentrate)
+check("plate cfu", cfuFromPlate(colonies: 50, dilExp: 7, platedUL: 100), 5e9)
+check("actual MOI", actualMOI(colonies: 80, dilExp: 4, platedUL: 100, addedUL: 500, cells: 1e5).moi, 40)
+print(sci(2.5e8), "|", sci(0.00012), "|", sci(1234.567), "|", vol(6.6), "|", vol(3293.4))
